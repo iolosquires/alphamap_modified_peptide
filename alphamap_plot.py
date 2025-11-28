@@ -1,6 +1,8 @@
 import tomli as tomllib
 import argparse
 from pathlib import Path
+import os
+
 from alphamap.organisms_data import import_fasta
 from alphamap.importing import import_data
 from alphamap.preprocessing import format_input_data
@@ -39,17 +41,23 @@ human_fasta = import_fasta(species)
 regex_mod_dict = {"Phospho": r"\[Phospho\s*\(STY\)\]", "GlyGly": r"\[GlyGly\s*\(K\)\]"}
 
 df_to_plot = []
+sample_names_to_plot = []
 
-for i, file in enumerate(for_alphamap_path):
-    df = import_data(file)
-    formatted_df = format_input_data(
-        df=df, fasta=human_fasta, modification_exp=regex_mod_dict[mod_search]
-    )
-    df_to_plot.append(formatted_df)
+for file,file_name in zip(for_alphamap_path, for_alphamap_samplename):
+    try:
+        df = import_data(file)
+        formatted_df = format_input_data(
+            df=df, fasta=human_fasta, modification_exp=regex_mod_dict[mod_search]
+        )
+        df_to_plot.append(formatted_df)
+        sample_names_to_plot.append(file_name)
+    except Exception:
+
+        continue
 
 fig = plot_peptide_traces(
     df_to_plot,
-    name=for_alphamap_samplename,
+    name=sample_names_to_plot,
     protein=uniprot_id,
     fasta=human_fasta,
     uniprot=human_uniprot,
