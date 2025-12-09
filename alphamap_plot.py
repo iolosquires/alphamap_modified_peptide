@@ -55,13 +55,19 @@ for file,file_name in zip(for_alphamap_path, for_alphamap_samplename):
 
         continue
 
+
+protein_sequence = human_fasta[uniprot_id].sequence
+print(f"Plotting {uniprot_id} with sequence length {len(protein_sequence)}")
+
+assert len(df_to_plot) == len(sample_names_to_plot), "Please check your input file names."
+
 fig = plot_peptide_traces(
     df_to_plot,
     name=sample_names_to_plot,
     protein=uniprot_id,
     fasta=human_fasta,
     uniprot=human_uniprot,
-    selected_features=["DOMAIN", "REGION", "MOTIF", "MOD_RES", "BINDING", "ACT_SITE"],
+    selected_features=[""],
     uniprot_feature_dict=uniprot_feature_dict,
     uniprot_color_dict=uniprot_color_dict,
 )
